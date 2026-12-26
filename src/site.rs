@@ -17,8 +17,7 @@ use crate::serve::{
 const HOST: &str = "https://afterglow.watch";
 const CONTACT: &str = "hello@afterglow.watch";
 const SOURCE_REPO: &str = "https://github.com/afterglowhq/afterglow";
-const STAR_HISTORY_ENDPOINT_URL: &str =
-    "https://github.blog/changelog/2026-09-04-new-api-endpoint-provides-privacy-safe-star-history-data/";
+const STAR_HISTORY_ENDPOINT_URL: &str = "https://github.blog/changelog/2026-09-04-new-api-endpoint-provides-privacy-safe-star-history-data/";
 const DESCRIPTION: &str = "Daily star snapshots for GitHub repos: a README badge with measured velocity, \
      and a public leaderboard.";
 
@@ -290,6 +289,17 @@ pub fn index(board: &Board) -> Markup {
             "every reading. The numbers come back as a README badge and as a leaderboard."
         }
 
+        h2 { "Afterglow shuts down on 31 January 2027" }
+        p {
+            "On that day the daily readings stop, the leaderboard goes away, and every badge "
+            "turns into a grey one that reads retired. If one is in your README, please swap "
+            "or remove it before then, and please do not add new ones."
+        }
+        p { "For the star count, shields has a badge:" }
+        (snippet("[![stars](https://img.shields.io/github/stars/OWNER/REPO)](https://github.com/OWNER/REPO)".to_string()))
+        p { "For the chart, star-history works again:" }
+        (snippet("[![Star History Chart](https://api.star-history.com/svg?repos=OWNER/REPO&type=date)](https://www.star-history.com/#OWNER/REPO&type=date)".to_string()))
+
         h2 { "What this is" }
         p {
             "GitHub restricted stargazer lists on 30 June 2026, and star history went with them. "
@@ -300,9 +310,8 @@ pub fn index(board: &Board) -> Markup {
             "On 4 September 2026 GitHub added a "
             a href=(STAR_HISTORY_ENDPOINT_URL) { "star history endpoint" }
             " that returns daily counts back to the day a repo was created, with no token. "
-            "That closes the gap this project existed to cover. The badges and the leaderboard "
-            "keep working and the fleet keeps reading, but for history itself GitHub's own "
-            "data now reaches further back than ours."
+            "That closes the gap this project existed to cover, and GitHub's own data now "
+            "reaches further back than ours."
         }
         p {
             "Every number here carries its fidelity. A measured velocity comes from two readings "

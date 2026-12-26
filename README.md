@@ -6,11 +6,19 @@ GitHub restricted stargazer lists on June 30, 2026, and star history went with t
 Afterglow is a snapshot fleet that has been recording the public counts daily since July 30, 2026, so the record would not have a hole in it.
 On September 4, 2026, GitHub shipped a [star history endpoint](https://github.blog/changelog/2026-09-04-new-api-endpoint-provides-privacy-safe-star-history-data/) that returns daily counts back to the day a repo was created, and the hole is closed.
 
-The site stays up and the badges keep working: measured star velocity, honest fidelity labels, and a leaderboard.
-The fleet keeps reading and no reading is ever deleted, but for history itself GitHub's own data now reaches further back than ours.
-If you swapped a star-history embed for one of ours, the swap back is the same one-hostname edit in reverse.
+**Afterglow shuts down on January 31, 2027.**
+On that day the daily readings stop, the leaderboard goes away, and every badge turns into a grey one that reads `retired`.
+If one is in your README, please swap or remove it before then, and please do not add new ones.
 
-Live at [afterglow.watch](https://afterglow.watch).
+For the star count, shields has a badge:
+
+    [![stars](https://img.shields.io/github/stars/OWNER/REPO)](https://github.com/OWNER/REPO)
+
+For the chart, star-history works again:
+
+    [![Star History Chart](https://api.star-history.com/svg?repos=OWNER/REPO&type=date)](https://www.star-history.com/#OWNER/REPO&type=date)
+
+Live at [afterglow.watch](https://afterglow.watch) until then.
 
 ## Add your badges
 

@@ -2306,6 +2306,7 @@ mod tests {
         // The moat claim is gone: GitHub restored star history on 4 September
         // 2026, and the page says so, with the changelog linked.
         let index = h.get("/").body;
+        assert!(index.contains("shuts down on 31 January 2027"), "{index}");
         assert!(
             index.contains("closes the gap this project existed to cover"),
             "{index}"
